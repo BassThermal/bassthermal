@@ -1,5 +1,11 @@
 import worker from './worker-v2.js';
+import { motoratlas } from './motoratlas.js';
 
-// Public HTML is generated with its permanent brand shell before deployment.
-// The Worker owns redirects, Visits APIs, and server-side behavior only.
-export default worker;
+// MotorAtlas has its own strictly scoped read-only route; existing traffic is unchanged.
+export default {
+  ...worker,
+  fetch(request, env, ctx) {
+    if (new URL(request.url).pathname.startsWith('/api/motoratlas/')) return motoratlas(request);
+    return worker.fetch(request, env, ctx);
+  }
+};
