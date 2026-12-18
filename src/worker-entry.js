@@ -5,7 +5,7 @@ import { motoratlas } from './motoratlas.js';
 export default {
   ...worker,
   fetch(request, env, ctx) {
-    if (new URL(request.url).pathname.startsWith('/api/motoratlas/')) return motoratlas(request);
+    if (new URL(request.url).pathname.startsWith('/api/motoratlas/')) return motoratlas(request, env);
     return worker.fetch(request, env, ctx);
   }
 };
